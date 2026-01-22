@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тетрис - Премиум</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Экран входа -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <h1>ТЕТРИС</h1>
+                <p class="subtitle">Премиум издание</p>
+            </div>
+            <div class="login-form">
+                <h2>Добро пожаловать!</h2>
+                <input type="text" id="username-input" placeholder="Введите ваш никнейм" maxlength="20">
+                <button onclick="login()" class="login-btn">
+                    <i class="fas fa-play"></i>
+                    Начать игру
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Главное меню -->
+    <div id="main-menu" class="main-menu hidden">
+        <div class="menu-container">
+            <div class="menu-header">
+                <div class="logo-small">
+                    <i class="fas fa-cube"></i>
+                    <span>ТЕТРИС</span>
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-user"></i>
+                    <span id="current-user">Игрок</span>
+                </div>
+            </div>
+            <div class="menu-buttons">
+                <button onclick="startGame()" class="menu-btn primary">
+                    <i class="fas fa-play"></i>
+                    Играть
+                </button>
+                <button onclick="showLeaderboard()" class="menu-btn">
+                    <i class="fas fa-trophy"></i>
+                    Доска лидеров
+                </button>
+                <button onclick="logout()" class="menu-btn secondary">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Сменить игрока
+                </button>
+            </div>
+            <div class="personal-best">
+                <h3><i class="fas fa-star"></i> Ваш рекорд</h3>
+                <div class="best-score" id="personal-best">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Игровой экран -->
+    <div id="game-screen" class="game-screen hidden">
+        <div class="game-header">
+            <div class="player-info">
+                <i class="fas fa-user"></i>
+                <span id="game-username">Игрок</span>
+            </div>
+            <button onclick="pauseGame()" class="pause-btn" id="pause-btn">
+                <i class="fas fa-pause"></i>
+            </button>
+            <button onclick="exitToMenu()" class="exit-btn">
+                <i class="fas fa-home"></i>
+            </button>
+        </div>
+        
+        <div class="game-container">
+            <div class="game-info">
+                <div class="stats-panel">
+                    <div class="stat-item">
+                        <div class="stat-label">Счет</div>
+                        <div class="stat-value" id="score">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Уровень</div>
+                        <div class="stat-value" id="level">1</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Линии</div>
+                        <div class="stat-value" id="lines">0</div>
+                    </div>
+                    <div class="stat-item best">
+                        <div class="stat-label">Рекорд</div>
+                        <div class="stat-value" id="best-score">0</div>
+                    </div>
+                </div>
+                
+                <div class="next-piece">
+                    <h3><i class="fas fa-eye"></i> Следующая</h3>
+                    <canvas id="next-canvas" width="100" height="100"></canvas>
+                </div>
+                
+                <div class="controls">
+                    <h3><i class="fas fa-keyboard"></i> Управление</h3>
+                    <div class="control-item">
+                        <span class="key">← →</span>
+                        <span>Движение</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">↓</span>
+                        <span>Ускорение</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">↑</span>
+                        <span>Поворот</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">Space</span>
+                        <span>Поворот</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">P</span>
+                        <span>Пауза</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-board">
+                <canvas id="game-canvas" width="300" height="600"></canvas>
+                <div id="pause-overlay" class="pause-overlay hidden">
+                    <div class="pause-content">
+                        <i class="fas fa-pause"></i>
+                        <h2>Пауза</h2>
+                        <p>Нажмите P для продолжения</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Доска лидеров -->
+    <div id="leaderboard-screen" class="leaderboard-screen hidden">
+        <div class="leaderboard-container">
+            <div class="leaderboard-header">
+                <h2><i class="fas fa-trophy"></i> Доска лидеров</h2>
+                <button onclick="hideLeaderboard()" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="leaderboard-content" id="leaderboard-content">
+                <!-- Лидеры будут добавлены динамически -->
+            </div>
+            <div class="leaderboard-footer">
+                <button onclick="hideLeaderboard()" class="menu-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Назад
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экран окончания игры -->
+    <div id="game-over" class="game-over hidden">
+        <div class="game-over-content">
+            <div class="game-over-icon">
+                <i class="fas fa-gamepad"></i>
+            </div>
+            <h2>Игра окончена!</h2>
+            <div class="final-stats">
+                <div class="final-stat">
+                    <span class="label">Ваш счет:</span>
+                    <span class="value" id="final-score">0</span>
+                </div>
+                <div class="final-stat">
+                    <span class="label">Уровень:</span>
+                    <span class="value" id="final-level">1</span>
+                </div>
+                <div class="final-stat">
+                    <span class="label">Линии:</span>
+                    <span class="value" id="final-lines">0</span>
+                </div>
+            </div>
+            <div id="new-record" class="new-record hidden">
+                <i class="fas fa-star"></i>
+                <span>Новый рекорд!</span>
+            </div>
+            <div class="game-over-buttons">
+                <button onclick="startGame()" class="menu-btn primary">
+                    <i class="fas fa-redo"></i>
+                    Играть снова
+                </button>
+                <button onclick="showLeaderboard()" class="menu-btn">
+                    <i class="fas fa-trophy"></i>
+                    Лидеры
+                </button>
+                <button onclick="exitToMenu()" class="menu-btn secondary">
+                    <i class="fas fa-home"></i>
+                    Меню
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
