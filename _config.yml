@@ -1,0 +1,23 @@
+# GitHub Pages Configuration
+title: "Тетрис - Премиум издание"
+description: "Современная веб-версия классической игры Тетрис"
+url: "https://frOnyxx1.github.io"
+baseurl: "/testris-game"
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+
+# Exclude files from processing
+exclude:
+  - .kiro/
+  - .git/
+  - .gitignore
+  - README.md
+  - _config.yml
+
+# Include files
+include:
+  - index.html
+  - script.js
+  - style.css
